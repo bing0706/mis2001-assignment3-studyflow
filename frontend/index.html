@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>StudyFlow · Course planner</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><main>
+<header><a class="brand" href="/">◒ StudyFlow</a><span class="tag">YOUR LEARNING, ORGANIZED</span></header>
+<section class="intro"><p class="eyebrow">A LITTLE CLARITY FOR YOUR WEEK</p><h1>Make room for<br><em>what matters.</em></h1><p>Capture your coursework. Set a date. Take it one task at a time.</p></section>
+<section class="stats" aria-label="Task statistics"><div><strong id="total">0</strong><span>Total tasks</span></div><div><strong id="pending">0</strong><span>In progress</span></div><div><strong id="completed">0</strong><span>Completed</span></div></section>
+<section class="workspace"><aside><h2>A fresh start</h2><p>Add something you want to get done.</p><form id="task-form"><label for="title">Task name</label><input id="title" name="title" placeholder="e.g. Review database lecture" required maxlength="120"><label for="course">Course</label><input id="course" name="course" value="MIS2001" required maxlength="40"><label for="due">Due date <span>(optional)</span></label><input id="due" name="due" type="date"><button class="primary" type="submit">Add to my list <span>↗</span></button></form></aside>
+<section class="task-panel"><div class="list-header"><h2>Your task list</h2><select id="filter" aria-label="Filter tasks"><option value="all">All tasks</option><option value="pending">In progress</option><option value="done">Completed</option></select></div><p id="message" role="status" aria-live="polite"></p><div id="tasks"></div></section></section>
+<footer><span>Small steps. Steady progress.</span><span>StudyFlow / MIS2001</span></footer>
+</main></body></html>
