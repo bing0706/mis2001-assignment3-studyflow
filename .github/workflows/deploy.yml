@@ -1,0 +1,35 @@
+name: Deploy to persistent local server (optional)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: local-demo-deployment
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, course-deploy]
+    environment: local-demo
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure local deployment
+        env:
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          from pathlib import Path
+          password = os.environ['DB_PASSWORD']
+          if not re.fullmatch(r'[A-Za-z0-9]{16,}', password):
+              raise SystemExit('Set local-demo DB_PASSWORD: at least 16 letters/numbers.')
+          Path('.env').write_text('POSTGRES_PASSWORD=' + password + '\nAPP_PORT=8080\n')
+          Path('.env').chmod(0o600)
+          PY
+      - name: Build and deploy
+        run: docker compose up -d --build --wait --wait-timeout 180
+      - name: Verify running deployment
+        run: python3 scripts/smoke.py
+      - name: Record deployment
+        run: echo 'Persistent deployment verified at http://localhost:8080 on the self-hosted server; services remain running.' >> "$GITHUB_STEP_SUMMARY"
