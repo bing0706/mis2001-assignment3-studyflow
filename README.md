@@ -154,7 +154,14 @@ so user task names are not interpreted as HTML.
 - GitHub workflow syntax: https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions
 - GitHub self-hosted runners: https://docs.github.com/en/actions/hosting-your-own-runners
 
-See the delivery-side Chinese requirement analysis and execution prompt for the
-mapping to each assignment item. The teaching team recommends sequential steps;
-the local branches preserve the implementation stages, while the remote actions
-still need to be performed in that order.
+## Repository layout
+
+`main` holds the Step 1 baseline: a Flask API with SQLite plus a small static
+frontend served by a Python proxy, both started directly on the host. The
+`feat/containerization` branch adds Step 3 containerization and the Step 4
+workflows, and is merged through a Pull Request so the separation of components
+is reviewable as a diff. Run either branch locally; `main` needs no Docker.
+
+The teaching team recommends following the steps in order, so the remote history
+keeps the same shape: baseline on `main` first, containerization through a Pull
+Request second.
